@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indstaal Locations</title>
+    <style>
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            overflow: hidden;
+        }
+
+        #map {
+            height: 100%;
+            width: 100%;
+            background: #e5e7eb;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .leaflet-popup-content b {
+            font-size: 14px;
+            color: #c0392b;
+        }
+    </style>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+</head>
+
+<body>
+    <div id="map"></div>
+
+    <script>
+        // ── Red SVG map pin — inline, no external image required ────────────
+        var redPinSvg = [
+            '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 48" width="32" height="48">',
+            '  <path d="M16 0C9.4 0 4 5.4 4 12c0 9.8 12 28 12 28S28 21.8 28 12C28 5.4 22.6 0 16 0z"',
+            '        fill="#E53935" stroke="#B71C1C" stroke-width="1.5"/>',
+            '  <circle cx="16" cy="12" r="5.5" fill="#ffffff"/>',
+            '</svg>'
+        ].join('');
+
+        var redIcon = L.divIcon({
+            html: redPinSvg,
+            className: '',        // removes the default white-box background
+            iconSize: [32, 48],
+            iconAnchor: [16, 48], // tip of the pin sits exactly on the coordinate
+            popupAnchor: [0, -50]
+        });
+
+        // ── Map — every standard interaction enabled ───────────────────────
+        var map = L.map('map', {
+            zoomControl: true,
+            scrollWheelZoom: true,  // scroll-wheel zooms in/out
+            doubleClickZoom: true,  // double-click zooms in
+            boxZoom: true,  // Shift + drag to zoom to a rectangle
+            keyboard: true,  // arrow, +, - keys all work
+            dragging: true,  // click-drag / touch-drag pans the map
+            touchZoom: true,  // pinch-to-zoom on touch screens
+            zoomAnimation: true,
+            markerZoomAnimation: true,
+            fadeAnimation: true
+        }).setView([26.5, 74.5], 5);
+
+        // ── CartoDB Voyager tile layer ─────────────────────────────────────
+        L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 20
+        }).addTo(map);
+
+        // ── Location data (extracted from the original KML export) ─────────
+        var locations = [
+            { latlng: [28.3939809, 76.9625283], label: '<b>Sector Road Office</b><br>Indstaal North India' },
+            { latlng: [23.0386593, 72.5118581], label: '<b>Pre Steel LLP HQ</b><br>401-402, Ahmedabad, Gujarat' },
+            { latlng: [30.6546802, 76.8394271], label: '<b>Kamdhenu Homez</b><br>Indstaal Operations' }
+        ];
+
+        var markers = locations.map(function (loc) {
+            return L.marker(loc.latlng, { icon: redIcon })
+                .bindPopup("<div style='text-align:center;line-height:1.6'>" + loc.label + "</div>");
+        });
+
+        var group = new L.featureGroup(markers);
+        group.addTo(map);
+
+        // ── Animate-in to perfectly frame all three pins ───────────────────
+        map.fitBounds(group.getBounds().pad(0.15), {
+            animate: true,
+            duration: 1.2,
+            easeLinearity: 0.25
+        });
+
+        // ── Keep markers visible when the iframe is resized ────────────────
+        window.addEventListener('resize', function () {
+            map.fitBounds(group.getBounds().pad(0.15), { animate: true, duration: 0.4 });
+        });
+    </script>
+</body>
+
+</html>
