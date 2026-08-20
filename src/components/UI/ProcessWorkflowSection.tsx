@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 import MotionWrapper from "@/components/motion/MotionWrapper";
 
 export interface ProcessStage {
@@ -54,11 +55,19 @@ export default function ProcessWorkflowSection() {
   const [activeStage, setActiveStage] = useState(0);
   const currentStage = processStages[activeStage];
 
+  const handlePrev = () => {
+    setActiveStage((prev) => (prev === 0 ? processStages.length - 1 : prev - 1));
+  };
+
+  const handleNext = () => {
+    setActiveStage((prev) => (prev === processStages.length - 1 ? 0 : prev + 1));
+  };
+
   return (
     <section className="w-full bg-[#F7F7F5] text-[#292C2D] flex items-center justify-center px-3.5 sm:px-8 laptop:px-12 py-16 sm:py-24">
       <MotionWrapper className="max-w-8xl w-full grid grid-cols-1 laptop:grid-cols-12 gap-10 laptop:gap-12 desktop:gap-16 items-center">
         {/* Image Showcase (order-2 on mobile/tablet, left 7 cols on desktop) */}
-        <div className="order-2 laptop:order-1 laptop:col-span-7 relative w-full aspect-[612.25/345.27] rounded-md overflow-hidden shadow-sm bg-[#292C2D]/5">
+        <div className="order-2 laptop:order-1 laptop:col-span-7 relative w-full aspect-[612.25/345.27] rounded-md overflow-hidden shadow-sm bg-[#292C2D]/5 group">
           {processStages.map((stage, idx) => (
             <div
               key={stage.step}
@@ -76,6 +85,26 @@ export default function ProcessWorkflowSection() {
               />
             </div>
           ))}
+
+          {/* Left Arrow Navigation Button */}
+          <button
+            type="button"
+            onClick={handlePrev}
+            aria-label="Previous Stage"
+            className="absolute left-3 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#292C2D] flex items-center justify-center backdrop-blur-xs border border-[#292C2D]/15 transition-all duration-200 cursor-pointer shadow-md active:scale-95"
+          >
+            <ChevronLeft className="w-5 h-5 sm:w-6 sm:h-6 text-[#292C2D]" />
+          </button>
+
+          {/* Right Arrow Navigation Button */}
+          <button
+            type="button"
+            onClick={handleNext}
+            aria-label="Next Stage"
+            className="absolute right-3 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white text-[#292C2D] flex items-center justify-center backdrop-blur-xs border border-[#292C2D]/15 transition-all duration-200 cursor-pointer shadow-md active:scale-95"
+          >
+            <ChevronRight className="w-5 h-5 sm:w-6 sm:h-6 text-[#292C2D]" />
+          </button>
         </div>
 
         {/* Section Header & 5-Step Process Tabs (order-1 on mobile/tablet, right 5 cols on desktop) */}
@@ -92,7 +121,7 @@ export default function ProcessWorkflowSection() {
 
           {/* 5-Step Process Tabs (01 Design, 02 Engineering, 03 Fabrication, 04 Quality, 05 Delivery) */}
           <div className="space-y-3 pt-1">
-            <div className="grid grid-cols-5 gap-0.5 sm:gap-2 border-b border-[#292C2D]/15 pb-2">
+            <div className="grid grid-cols-5 gap-0.5 sm:gap-2 pb-2">
               {processStages.map((stage, idx) => {
                 const isActive = activeStage === idx;
                 return (
@@ -110,18 +139,11 @@ export default function ProcessWorkflowSection() {
                     </span>
                     <h3
                       className={`text-[0.625rem] min-[360px]:text-[0.7rem] min-[420px]:text-xs sm:text-base laptop:text-[0.85rem] desktop:text-[1rem] font-light tracking-tighter min-[380px]:tracking-tight transition-colors ${
-                        isActive ? "text-[#292C2D] font-normal" : "text-[#5B5B5B] group-hover:text-[#292C2D]"
+                        isActive ? "text-[#292C2D] font-medium" : "text-[#5B5B5B] group-hover:text-[#292C2D]"
                       }`}
                     >
                       {stage.title}
                     </h3>
-                    <div className="w-full pt-2.5">
-                      <div
-                        className={`h-[2px] w-full transition-colors duration-300 ${
-                          isActive ? "bg-[#C99F32]" : "bg-transparent group-hover:bg-[#292C2D]/30"
-                        }`}
-                      />
-                    </div>
                   </button>
                 );
               })}

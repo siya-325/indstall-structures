@@ -2,64 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import MotionWrapper from "@/components/motion/MotionWrapper";
-
-export interface BlogPostItem {
-  id: string;
-  slug: string;
-  category: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
-  imageSrc: string;
-  imageAlt: string;
-}
-
-const blogPostsData: BlogPostItem[] = [
-  {
-    id: "post-1",
-    slug: "future-of-peb-steel-structures",
-    category: "ENGINEERING INSIGHTS",
-    title: "The Future of Pre-Engineered Steel Structures in Heavy Industrial Facilities",
-    excerpt:
-      "How modular pre-engineering and automated section fabrication are shortening project delivery timelines by up to 40% across modern manufacturing complexes.",
-    date: "AUG 14, 2026",
-    readTime: "5 MIN READ",
-    imageSrc: "/peb-showcase.png",
-    imageAlt: "INDSTAAL Heavy Pre-Engineered Industrial Facility",
-  },
-  {
-    id: "post-2",
-    slug: "railway-bridge-girder-fabrication",
-    category: "INFRASTRUCTURE",
-    title: "Precision Fabrication & Load Dynamics for High-Capacity Railway Steel Bridge Girders",
-    excerpt:
-      "Understanding sub-millimeter NDT quality assurance and fatigue-resistant steel alloys for heavy rail spans.",
-    date: "AUG 02, 2026",
-    readTime: "4 MIN READ",
-    imageSrc: "/bridge-girder.png",
-    imageAlt: "INDSTAAL Heavy Railway Steel Bridge Girder Fabrication",
-  },
-  {
-    id: "post-3",
-    slug: "multi-tier-structural-frameworks",
-    category: "CASE STUDY",
-    title: "Engineering Multi-Tier Structural Steel Frameworks for High-Seismic Industrial Zones",
-    excerpt:
-      "Key structural design considerations when scaling heavy steel geometry for high crane capacity and severe load conditions.",
-    date: "JUL 22, 2026",
-    readTime: "6 MIN READ",
-    imageSrc: "/structural-steel.png",
-    imageAlt: "INDSTAAL Multi-Tier Structural Steel Building Framework",
-  },
-];
+import { blogPosts } from "@/data/blogsData";
 
 export default function BlogSection() {
-  const featuredPost = blogPostsData[0];
-  const secondaryPosts = blogPostsData.slice(1);
+  const featuredPost = blogPosts.find((p) => p.featured) || blogPosts[0];
+  const secondaryPosts = blogPosts.filter((p) => p.id !== featuredPost.id).slice(0, 2);
 
   return (
-    <section className="w-full bg-[#F7F7F5] text-[#292C2D] flex items-center justify-center px-6 sm:px-8 laptop:px-12 py-20 sm:py-28 border-t border-[#292C2D]/10">
+    <section className="w-full bg-white text-[#292C2D] flex items-center justify-center px-6 sm:px-8 laptop:px-12 py-20 sm:py-28 border-t border-[#292C2D]/10">
       <MotionWrapper className="max-w-8xl w-full space-y-10 sm:space-y-14">
         {/* Section Header */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -80,33 +30,35 @@ export default function BlogSection() {
         {/* ArcelorMittal Flat Editorial Grid */}
         <div className="grid grid-cols-1 laptop:grid-cols-12 gap-8 laptop:gap-12 items-start">
           {/* Left Main Featured Item (5 out of 12 columns) */}
-          <Link
-            href={`/blog/${featuredPost.slug}`}
-            className="laptop:col-span-5 group flex flex-col space-y-4 laptop:mr-10 pb-8 laptop:pb-0 border-b border-[#292C2D]/15 laptop:border-b-0"
-          >
-            <div className="relative w-full aspect-[16/9.5] sm:aspect-[16/10] rounded-md overflow-hidden bg-[#292C2D]/5">
-              <Image
-                src={featuredPost.imageSrc}
-                alt={featuredPost.imageAlt}
-                fill
-                className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                priority
-              />
-            </div>
-
-            <div className="space-y-2.5">
-              <div className="flex items-center space-x-2 font-mono text-[10px] sm:text-xs tracking-widest uppercase text-[#707070] font-medium">
-                <span className="text-[#C99F32] font-semibold">FEATURED</span>
-                <span>•</span>
-                <span>{featuredPost.date}</span>
+          {featuredPost && (
+            <Link
+              href={`/blog/${featuredPost.slug}`}
+              className="laptop:col-span-5 group flex flex-col space-y-4 laptop:mr-10 pb-8 laptop:pb-0 border-b border-[#292C2D]/15 laptop:border-b-0"
+            >
+              <div className="relative w-full aspect-[16/9.5] sm:aspect-[16/10] rounded-md overflow-hidden bg-[#292C2D]/5">
+                <Image
+                  src={featuredPost.image}
+                  alt={featuredPost.title}
+                  fill
+                  className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                  priority
+                />
               </div>
 
-              <h3 className="text-xl sm:text-2xl desktop:text-3xl font-light text-[#292C2D] group-hover:text-black transition-colors leading-snug font-sans">
-                {featuredPost.title}
-              </h3>
-            </div>
-          </Link>
+              <div className="space-y-2.5">
+                <div className="flex items-center space-x-2 font-mono text-[10px] sm:text-xs tracking-widest uppercase text-[#707070] font-medium">
+                  <span className="text-[#C99F32] font-semibold">FEATURED</span>
+                  <span>•</span>
+                  <span>{featuredPost.date}</span>
+                </div>
+
+                <h3 className="text-xl sm:text-2xl desktop:text-3xl font-light text-[#292C2D] group-hover:text-black transition-colors leading-snug font-sans">
+                  {featuredPost.title}
+                </h3>
+              </div>
+            </Link>
+          )}
 
           {/* Right Secondary Articles Column (7 out of 12 columns) */}
           <div className="laptop:col-span-7 flex flex-col space-y-10 sm:space-y-14">
@@ -120,8 +72,8 @@ export default function BlogSection() {
               >
                 <div className="relative w-full sm:w-64 aspect-[16/10] rounded-md overflow-hidden bg-[#292C2D]/5 shrink-0">
                   <Image
-                    src={post.imageSrc}
-                    alt={post.imageAlt}
+                    src={post.image}
+                    alt={post.title}
                     fill
                     className="object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                     sizes="(max-width: 640px) 100vw, 260px"

@@ -41,7 +41,7 @@ const solutionCards: SolutionCardItem[] = [
 
 export default function SolutionsSection() {
   return (
-    <section className="w-full bg-[#F7F7F5] text-[#292C2D] flex items-center justify-center px-6 sm:px-8 laptop:px-12 py-20 sm:py-28">
+    <section className="w-full bg-[#F7F7F5] text-[#292C2D] flex items-center justify-center px-6 sm:px-8 laptop:px-12 pt-20 sm:pt-28 pb-10 sm:pb-14">
       <MotionWrapper className="max-w-8xl w-full space-y-12 sm:space-y-16">
         {/* Section Header */}
         <div className="text-center mx-auto max-w-3xl space-y-3 desktop:space-y-4">

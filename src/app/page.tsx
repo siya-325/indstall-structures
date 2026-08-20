@@ -2,6 +2,7 @@ import Hero from "@/components/shared/Hero";
 import StatsSection from "@/components/UI/StatsSection";
 import AboutSection from "@/components/UI/AboutSection";
 import SolutionsSection from "@/components/UI/SolutionsSection";
+import SectorsSection from "@/components/UI/SectorsSection";
 import ScaleCapabilitySection from "@/components/UI/ScaleCapabilitySection";
 import ProcessWorkflowSection from "@/components/UI/ProcessWorkflowSection";
 import InfraMarqueeSection from "@/components/UI/InfraMarqueeSection";
@@ -14,6 +15,7 @@ export default function Home() {
       <Hero />
       <AboutSection />
       <SolutionsSection />
+      <SectorsSection />
       <ScaleCapabilitySection />
       <InfraMarqueeSection />
       <StatsSection />

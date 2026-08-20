@@ -79,6 +79,11 @@ export default function Footer() {
                   </Link>
                 </li>
                 <li>
+                  <Link href="/about/journey" className="hover:text-white transition-colors">
+                    Our Journey
+                  </Link>
+                </li>
+                <li>
                   <Link href="/our-infra" className="hover:text-white transition-colors">
                     Infrastructure
                   </Link>

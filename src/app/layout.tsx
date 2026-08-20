@@ -22,6 +22,14 @@ export const metadata: Metadata = {
     template: "%s | Indstaal", // change "Indstaal" once is confirmed
   },
   description: "Indstaal is Ahmedabad's top PEB manufacturer & heavy steel fabrication company. We deliver industrial sheds & turnkey steel structures across Gujarat.",
+  icons: {
+    icon: [
+      { url: "/favicon.png", type: "image/png" },
+      { url: "/icon.png", type: "image/png" },
+    ],
+    shortcut: "/favicon.png",
+    apple: "/apple-icon.png",
+  },
 };
 
 export default function RootLayout({

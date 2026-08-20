@@ -218,6 +218,7 @@ export default function Navbar() {
                     links={[
                       { label: "Our Company", href: "/about" },
                       { label: "CSR Initiatives", href: "/about/csr" },
+                      { label: "Our Journey", href: "/about/journey" },
                     ]}
                   />
                 </div>

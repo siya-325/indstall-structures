@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import MotionWrapper from "@/components/motion/MotionWrapper";
+import { projectsData } from "@/data/projectsData";
 
 export interface HomeProjectItem {
   id: string;
@@ -15,44 +16,15 @@ export interface HomeProjectItem {
   href: string;
 }
 
-const homeProjectsData: HomeProjectItem[] = [
-  {
-    id: "peb-complex",
-    category: "PROJECT",
-    title: "Pre-Engineered Metal Building Systems",
-    subtitle: "Heavy Manufacturing Facility",
-    imageSrc: "/peb-showcase.png",
-    imageAlt: "INDSTAAL Pre-Engineered Steel Structure Facility",
-    href: "/projects",
-  },
-  {
-    id: "railway-girder",
-    category: "PROJECT",
-    title: "Heavy Span Railway Steel Bridge Girder",
-    subtitle: "High-Capacity Rail Span",
-    imageSrc: "/bridge-girder.png",
-    imageAlt: "INDSTAAL Heavy Steel Railway Bridge Girder Span",
-    href: "/projects",
-  },
-  {
-    id: "heavy-industrial-plant",
-    category: "PROJECT",
-    title: "Heavy Section Structural Steel Plant",
-    subtitle: "Industrial Processing Complex",
-    imageSrc: "/scale-capability.png",
-    imageAlt: "INDSTAAL Heavy Structural Steel Industrial Plant",
-    href: "/projects",
-  },
-  {
-    id: "structural-framework",
-    category: "PROJECT",
-    title: "Multi-Tier Heavy Structural Framework",
-    subtitle: "High-Rise Commercial & Industrial Frame",
-    imageSrc: "/structural-steel.png",
-    imageAlt: "INDSTAAL Multi-Tier Heavy Structural Steel Building",
-    href: "/projects",
-  },
-];
+const homeProjectsData: HomeProjectItem[] = projectsData.slice(0, 4).map((p) => ({
+  id: `project-${p.id}`,
+  category: "PROJECT",
+  title: p.projectName,
+  subtitle: `${p.size} • ${p.location}`,
+  imageSrc: p.images[0],
+  imageAlt: `INDSTAAL ${p.projectName} ${p.location}`,
+  href: "/projects",
+}));
 
 export default function HomeProjectsSection() {
   const [currentIndex, setCurrentIndex] = useState(0);

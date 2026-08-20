@@ -71,6 +71,13 @@ export default function MobileMenu({
                 >
                   CSR Initiatives
                 </Link>
+                <Link
+                  href="/about/journey"
+                  onClick={onClose}
+                  className={`block py-1 transition-colors ${pathname === "/about/journey" ? "font-light text-slate-400 opacity-60 pointer-events-none" : "text-slate-800 hover:text-slate-600"}`}
+                >
+                  Our Journey
+                </Link>
               </div>
             )}
           </div>

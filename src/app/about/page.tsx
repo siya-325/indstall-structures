@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PageHero from "@/components/shared/PageHero";
 import AboutIntroSection from "@/components/UI/AboutIntroSection";
 import WhoWeAreSection from "@/components/UI/WhoWeAreSection";
+import AboutJourneySection from "@/components/UI/AboutJourneySection";
 import AboutStatsSection from "@/components/UI/AboutStatsSection";
 import AboutPillarsSection from "@/components/UI/AboutPillarsSection";
 import CertificatesSection from "@/components/UI/CertificatesSection";
@@ -22,6 +23,7 @@ export default function AboutPage() {
 
       <AboutIntroSection />
       <WhoWeAreSection />
+      <AboutJourneySection />
       <AboutStatsSection />
       <AboutPillarsSection />
       <CertificatesSection />
