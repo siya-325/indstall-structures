@@ -56,8 +56,8 @@ export default function CSRSection() {
           {/* Left Column: Image Showcase (7 out of 12 columns) */}
           <div className="laptop:col-span-7 relative w-full aspect-[612.25/345.27] rounded-md overflow-hidden group shadow-sm bg-[#292C2D]/5">
             <Image
-              src="/csr/swara-initiative.webp"
-              alt="SWARA Initiative — Empowering Girl Children"
+              src="/csr/swara-initiative-clean.jpg"
+              alt="SWARA Initiative — Empowering Girl Children & Education"
               fill
               className="object-cover group-hover:scale-[1.025] transition-transform duration-700 ease-out"
               sizes="(max-width: 1024px) 100vw, 58vw"

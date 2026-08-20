@@ -56,41 +56,39 @@ export default function AboutPillarsSection({
 }: AboutPillarsSectionProps) {
   return (
     <section className="w-full bg-[#F7F7F5] text-[#292C2D] flex items-center justify-center px-6 sm:px-8 laptop:px-12 py-20 sm:py-28 border-t border-b border-[#292C2D]/10">
-      <MotionWrapper className="max-w-8xl w-full space-y-14 sm:space-y-20" direction="up">
-        {/* Main Section Headline (Heading Only) */}
-        <div className="max-w-4xl">
-          <h2 className="text-2xl sm:text-3xl laptop:text-4xl desktop:text-[42px] font-light text-[#292C2D] tracking-tight leading-snug font-sans">
+      <MotionWrapper className="max-w-8xl w-full space-y-12 sm:space-y-16" direction="up">
+        {/* Main Section Headline */}
+        <div className="max-w-5xl">
+          <h2 className="text-3xl sm:text-4xl laptop:text-5xl desktop:text-[52px] font-light text-[#292C2D] tracking-tight leading-snug font-sans">
             {headline}
           </h2>
         </div>
 
-        {/* 6 Feature Grid Columns (Adjacent Large Numbers & Headings, No Hover Yellow) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 laptop:grid-cols-3 gap-8 sm:gap-10 laptop:gap-x-12 laptop:gap-y-16">
+        {/* Listed Points with 4:8 Split (Matching CSR Section 2 Style) */}
+        <div className="flex flex-col">
           {pillars.map((pillar, idx) => (
             <div
               key={pillar.number}
-              className={`motion-item-target flex flex-col space-y-3 ${
-                idx === 0
-                  ? "pt-0 border-t-0"
-                  : idx < 3
-                  ? "border-t border-[#292C2D]/20 pt-6 laptop:border-t-0 laptop:pt-0"
-                  : "border-t border-[#292C2D]/20 pt-6"
+              className={`motion-item-target grid grid-cols-1 laptop:grid-cols-12 gap-4 laptop:gap-12 items-start py-8 sm:py-10 ${
+                idx === 0 ? "border-t-0 pt-0" : "border-t border-[#292C2D]/20"
               }`}
             >
-              {/* Top Row: Vertically Centered Gold Number & Feature Heading */}
-              <div className="flex items-center space-x-3.5 sm:space-x-4">
-                <span className="font-sans text-4xl sm:text-5xl laptop:text-6xl desktop:text-7xl font-light text-[#C99F32] tracking-tight shrink-0 leading-none">
+              {/* Left (4 Columns): Prominent Number & Point Heading */}
+              <div className="laptop:col-span-4 flex items-center space-x-5 sm:space-x-6">
+                <span className="font-mono text-3xl sm:text-4xl laptop:text-5xl desktop:text-6xl font-light text-[#C99F32] tracking-tight shrink-0 leading-none">
                   {pillar.number}
                 </span>
-                <h3 className="text-lg sm:text-xl laptop:text-[22px] font-light text-[#292C2D] tracking-tight leading-snug font-sans">
+                <h3 className="text-2xl sm:text-3xl laptop:text-[28px] desktop:text-[32px] font-light text-[#292C2D] tracking-tight leading-snug font-sans">
                   {pillar.title}
                 </h3>
               </div>
 
-              {/* Pillar Description */}
-              <p className="text-sm sm:text-base font-light text-[#414141] leading-relaxed font-sans pt-1">
-                {pillar.description}
-              </p>
+              {/* Right (8 Columns): Description Content */}
+              <div className="laptop:col-span-8 laptop:pl-16 desktop:pl-28">
+                <p className="text-base sm:text-lg font-light text-[#414141] leading-relaxed font-sans">
+                  {pillar.description}
+                </p>
+              </div>
             </div>
           ))}
         </div>

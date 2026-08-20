@@ -14,6 +14,7 @@ export default function Navbar() {
 
   const [isScrolled, setIsScrolled] = useState(false);
   const [isVisible, setIsVisible] = useState(true);
+  const [isSectionNavActive, setIsSectionNavActive] = useState(false);
   const [activeMenu, setActiveMenu] = useState<"about" | "products" | null>(null);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
@@ -45,6 +46,22 @@ export default function Navbar() {
         }
       }
 
+      // Check if user has reached a specification subnav section
+      const subNavSection =
+        document.getElementById("section-subnav-container") ||
+        document.getElementById("frames") ||
+        document.getElementById("benefits");
+      if (subNavSection) {
+        const triggerPoint = subNavSection.offsetTop - 200;
+        if (currentScrollY >= triggerPoint) {
+          setIsSectionNavActive(true);
+        } else {
+          setIsSectionNavActive(false);
+        }
+      } else {
+        setIsSectionNavActive(false);
+      }
+
       lastScrollY.current = currentScrollY;
     };
 
@@ -52,7 +69,7 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // 2. Outside Click & Escape Key Handlers (Checklist Items 13 & 22)
+  // 2. Outside Click & Escape Key Handlers
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
       if (headerRef.current && !headerRef.current.contains(event.target as Node)) {
@@ -117,13 +134,17 @@ export default function Navbar() {
 
       <header
         ref={headerRef}
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${isVisible ? "translate-y-0" : "-translate-y-full"
-          } ${activeMenu !== null || mobileMenuOpen
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+          isVisible ? "translate-y-0" : "-translate-y-full"
+        } ${
+          activeMenu !== null || mobileMenuOpen
             ? "bg-black shadow-2xl"
+            : isSectionNavActive
+            ? "bg-[#414141] border-b border-white/10 shadow-md"
             : isScrolled
             ? "bg-[#000000bf] backdrop-blur-[1px] shadow-2xl"
             : "bg-transparent"
-          }`}
+        }`}
       >
         {/* Header Container: Expanded Full-Width Layout */}
         <div className="w-full px-6 sm:px-10 lg:px-12 xl:px-16 py-3 sm:py-4 flex justify-between items-center">
@@ -170,19 +191,20 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => handleMenuToggle("about")}
-                    className={`relative flex items-center space-x-1.5 py-1 text-white transition-colors ${activeMenu === "about" || isAboutActive
-                      ? "font-semibold"
-                      : "text-white/90 group-hover:text-white"
-                      }`}
+                    className={`relative flex items-center space-x-1.5 py-1 text-white transition-colors ${
+                      activeMenu === "about" || isAboutActive ? "font-semibold" : "text-white/90 group-hover:text-white"
+                    }`}
                   >
                     <span>About</span>
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${activeMenu === "about" ? "rotate-180 text-white" : "text-white/60"
-                        }`}
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        activeMenu === "about" ? "rotate-180 text-white" : "text-white/60"
+                      }`}
                     />
                     <span
-                      className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${activeMenu === "about" || isAboutActive ? "w-full" : "w-0 group-hover:w-full"
-                        }`}
+                      className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${
+                        activeMenu === "about" || isAboutActive ? "w-full" : "w-0 group-hover:w-full"
+                      }`}
                     />
                   </button>
 
@@ -204,15 +226,15 @@ export default function Navbar() {
                 <Link
                   href="/our-infra"
                   onClick={() => setActiveMenu(null)}
-                  className={`relative py-1 text-white transition-colors group ${pathname === "/our-infra"
-                    ? "font-semibold"
-                    : "text-white/90 group-hover:text-white"
-                    }`}
+                  className={`relative py-1 text-white transition-colors group ${
+                    pathname === "/our-infra" ? "font-semibold" : "text-white/90 group-hover:text-white"
+                  }`}
                 >
                   <span>Our Infra</span>
                   <span
-                    className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${pathname === "/our-infra" ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
+                    className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${
+                      pathname === "/our-infra" ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
                   />
                 </Link>
 
@@ -221,19 +243,20 @@ export default function Navbar() {
                   <button
                     type="button"
                     onClick={() => handleMenuToggle("products")}
-                    className={`relative flex items-center space-x-1.5 py-1 text-white transition-colors ${activeMenu === "products" || isProductsActive
-                      ? "font-semibold"
-                      : "text-white/90 group-hover:text-white"
-                      }`}
+                    className={`relative flex items-center space-x-1.5 py-1 text-white transition-colors ${
+                      activeMenu === "products" || isProductsActive ? "font-semibold" : "text-white/90 group-hover:text-white"
+                    }`}
                   >
                     <span>Products</span>
                     <ChevronDown
-                      className={`w-4 h-4 transition-transform duration-200 ${activeMenu === "products" ? "rotate-180 text-white" : "text-white/60"
-                        }`}
+                      className={`w-4 h-4 transition-transform duration-200 ${
+                        activeMenu === "products" ? "rotate-180 text-white" : "text-white/60"
+                      }`}
                     />
                     <span
-                      className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${activeMenu === "products" || isProductsActive ? "w-full" : "w-0 group-hover:w-full"
-                        }`}
+                      className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${
+                        activeMenu === "products" || isProductsActive ? "w-full" : "w-0 group-hover:w-full"
+                      }`}
                     />
                   </button>
 
@@ -256,15 +279,15 @@ export default function Navbar() {
                 <Link
                   href="/projects"
                   onMouseEnter={() => setActiveMenu(null)}
-                  className={`relative py-1 text-white transition-colors group ${pathname === "/projects"
-                    ? "font-semibold"
-                    : "text-white/90 group-hover:text-white"
-                    }`}
+                  className={`relative py-1 text-white transition-colors group ${
+                    pathname === "/projects" ? "font-semibold" : "text-white/90 group-hover:text-white"
+                  }`}
                 >
                   <span>Projects</span>
                   <span
-                    className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${pathname === "/projects" ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
+                    className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${
+                      pathname === "/projects" ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
                   />
                 </Link>
 
@@ -272,15 +295,15 @@ export default function Navbar() {
                 <Link
                   href="/rdsovendor"
                   onMouseEnter={() => setActiveMenu(null)}
-                  className={`relative py-1 text-white transition-colors group whitespace-nowrap ${pathname === "/rdsovendor"
-                    ? "font-semibold"
-                    : "text-white/90 group-hover:text-white"
-                    }`}
+                  className={`relative py-1 text-white transition-colors group whitespace-nowrap ${
+                    pathname === "/rdsovendor" ? "font-semibold" : "text-white/90 group-hover:text-white"
+                  }`}
                 >
                   <span>RDSO Vendor</span>
                   <span
-                    className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${pathname === "/rdsovendor" ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
+                    className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${
+                      pathname === "/rdsovendor" ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
                   />
                 </Link>
 
@@ -288,15 +311,15 @@ export default function Navbar() {
                 <Link
                   href="/blog"
                   onMouseEnter={() => setActiveMenu(null)}
-                  className={`relative py-1 text-white transition-colors group ${pathname.startsWith("/blog")
-                    ? "font-semibold"
-                    : "text-white/90 group-hover:text-white"
-                    }`}
+                  className={`relative py-1 text-white transition-colors group ${
+                    pathname.startsWith("/blog") ? "font-semibold" : "text-white/90 group-hover:text-white"
+                  }`}
                 >
                   <span>Blog</span>
                   <span
-                    className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${pathname.startsWith("/blog") ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
+                    className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${
+                      pathname.startsWith("/blog") ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
                   />
                 </Link>
 
@@ -304,15 +327,15 @@ export default function Navbar() {
                 <Link
                   href="/contact"
                   onMouseEnter={() => setActiveMenu(null)}
-                  className={`relative py-1 text-white transition-colors group ${pathname === "/contact"
-                    ? "font-semibold"
-                    : "text-white/90 group-hover:text-white"
-                    }`}
+                  className={`relative py-1 text-white transition-colors group ${
+                    pathname === "/contact" ? "font-semibold" : "text-white/90 group-hover:text-white"
+                  }`}
                 >
                   <span>Contact</span>
                   <span
-                    className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${pathname === "/contact" ? "w-full" : "w-0 group-hover:w-full"
-                      }`}
+                    className={`absolute -bottom-1 left-0 h-[2px] bg-white transition-all duration-300 ease-out ${
+                      pathname === "/contact" ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
                   />
                 </Link>
 

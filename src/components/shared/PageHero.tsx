@@ -16,6 +16,7 @@ export interface PageHeroProps {
   imageSrc: string;
   imageAlt?: string;
   heightClassName?: string;
+  titleClassName?: string;
 }
 
 export default function PageHero({
@@ -26,6 +27,7 @@ export default function PageHero({
   imageSrc,
   imageAlt = "INDSTAAL Industrial Infrastructure",
   heightClassName = "h-[40vh] sm:h-[78vh] laptop:h-[70vh] min-h-[400px]",
+  titleClassName = "text-5xl sm:text-7xl desktop:text-8xl font-light text-white tracking-tight font-sans leading-[1.05]",
 }: PageHeroProps) {
   return (
     <section className={`relative w-full ${heightClassName} overflow-hidden bg-[#292C2D] text-white flex items-end justify-center px-6 sm:px-8 laptop:px-12`}>
@@ -85,7 +87,7 @@ export default function PageHero({
         })()}
 
         {/* Hero Title */}
-        <h1 className="text-5xl sm:text-7xl desktop:text-8xl font-light text-white tracking-tight font-sans leading-[1.05]">
+        <h1 className={titleClassName}>
           {title}
         </h1>
 
